@@ -1,0 +1,279 @@
+
+
+// options : PVC [player v/s computer] or PVP [player v/s player]
+let gameMode = null;
+ // adding event listeners to game type 
+document.querySelector("#pvpBtn").addEventListener("click", () => {
+    gameMode = "PVP";
+    restartGame();
+});
+
+document.querySelector("#pvcBtn").addEventListener("click", () => {
+    gameMode = "PVC";
+    restartGame();
+});
+
+// Add active mode highlighted all time
+const pvpBtn = document.querySelector("#pvpBtn");
+const pvcBtn = document.querySelector("#pvcBtn");
+
+pvpBtn.addEventListener("click", () => {
+    gameMode = "PVP";
+    pvpBtn.classList.add("active");
+    pvcBtn.classList.remove("active");
+    restartGame();
+});
+
+pvcBtn.addEventListener("click", () => {
+    gameMode = "PVC";
+    pvcBtn.classList.add("active");
+    pvpBtn.classList.remove("active");
+    restartGame();
+});
+
+
+const cells = document.querySelectorAll('.cell')
+const titleHeader = document.querySelector('#titleHeader')
+const xPlayerDisplay = document.querySelector('#xPlayerDispaly')
+const oPlayerDisplay = document.querySelector('#oPlayerDispaly')
+const restartBtn = document.querySelector('#restartBtn')
+
+// Initialise variables for the game
+
+let Player = 'X'
+let isPauseGame = false;
+let isGameStart = false;
+
+//Array of win conditions
+ 
+const inputCells = ['','','',
+                    '','','',
+                    '','','']
+
+// Array of win condition 
+const winConditions = [
+    [0,1,2] , [3,4,5] , [6,7,8] ,// Rows
+    [0,3,6] , [1,4,7] , [2,5,8] ,// columns
+    [0,4,8] , [2,4,6] // diagonals
+]
+
+// Add click event listener to each cell
+cells.forEach((cell , index) => {
+    cell.addEventListener('click', () => tapCell(cell, index))
+})
+
+function tapCell(cell , index){
+
+//  Prevent playing until game mode is chosen
+    if (gameMode === null) {
+        titleHeader.textContent = " Hello Player , Please Select Game Mode First!!!!";
+        return;
+    }
+
+    // Ensure cell is empty and game is not paused
+if(cell.textContent == '' &&
+    !isPauseGame
+){
+    isGameStart = true
+    updateCell(cell , index)
+// do a random pick if there are no results
+if(!checkWinner()){
+
+    // if game is between player and player
+    changePlayer()
+
+    // if game is between computer and palyer
+     if (gameMode === "PVC") {  
+        // we have to remove below code because it make computer as a weak player
+        randomPick(); // Only computer plays
+       // computer hard level player
+       /*aiMove();*/
+    }
+
+}
+}    
+}
+
+function updateCell(cell, index){
+    cell.textContent = Player
+    inputCells[index] = Player
+    cell.style.color = (Player == 'X') ? '#1892EA' : '#A737FF'
+}
+
+function changePlayer() {
+     Player = (Player == 'X') ? 'O' : 'X'
+}
+
+// for low level computer player
+
+function randomPick() {
+    // pause the game to allow computer to pick
+    isPauseGame = true
+
+    setTimeout(() => {
+        let randomIndex
+        do {
+            // Pick a random index
+            randomIndex =  Math.floor(Math.random() * inputCells.length)
+        }while(
+            // ensure the choosen cell is empty 
+            inputCells[randomIndex] != ''
+        )
+
+        // update cell with computer move
+        updateCell(cells[randomIndex], randomIndex ,Player )
+        // Check if computer won
+        if(!checkWinner()){
+            changePlayer()
+            //switch back to human player
+            isPauseGame = false
+            return
+        }
+        Player = (Player == 'X') ? 'O' : 'X'
+    },1000) //  Delay of 1 second
+}
+
+/*
+// for tough game with computer
+function aiMove() {
+    // this is because ki player computer ke sochte waqt fill na kar ske
+    isPauseGame = true;
+
+    setTimeout(() => {
+        let bestScore = -Infinity;
+        let bestMove;
+
+        for (let i = 0; i < inputCells.length; i++) {
+            if (inputCells[i] === "") {
+                // assumes that AI plays then what happen
+                inputCells[i] = Player;
+                //below line code evaluate what happen by this step 
+                //wheather AI win , loose , draw
+                let score = minimax(inputCells, 0, false);
+               // make board again like as it before that step
+                inputCells[i] = "";
+            // AI compares the possibility of all moves then plays
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMove = i;
+                }
+            }
+        }
+
+
+        updateCell(cells[bestMove], bestMove);
+    // check wheather the game is end or next step
+        if (!checkWinner()) {
+            changePlayer();
+            isPauseGame = false;
+            return
+        }
+    }, 1000);// delay for computer
+}
+    */
+
+function checkWinner(){
+    for (const [a, b, c] of winConditions) {
+        // check each winning condition 
+        if (inputCells[a] == Player &&
+            inputCells[b] == Player &&
+             inputCells[c] == Player 
+        ){
+            declareWinner([a, b, c])
+                return true
+        }
+    }
+     
+    // Check for a draw (if all cells are filled)
+    if(inputCells.every(cell => cell !='')){
+        declareDraw()
+        return true
+    }
+}
+
+
+
+function declareWinner(winningIndices) {
+    titleHeader.textContent = `${Player} Win!!`
+    isPauseGame = true
+
+    // Highlight winning cells
+    winningIndices.forEach((index) => 
+    cells[index].style.background = '#2A2343'
+)
+
+restartBtn.style.visibility = 'visible'
+
+}
+
+function declareDraw(){
+    titleHeader.textContent ='Draw!!'
+    isPauseGame = true
+    restartBtn.style.visibility = 'visible'
+}
+
+function choosePlayer(selectedPlayer) {
+    // ensure the game hasn't started
+    if(!isGameStart){
+        // override the selected palyer value
+        Player = selectedPlayer
+        if(Player == 'X'){
+        xPlayerDisplay.classList.add('Player-active')
+        oPlayerDisplay.classList.remove('Player-active')
+    } else{
+        // highLight O Display
+         xPlayerDisplay.classList.remove('Player-active')
+        oPlayerDisplay.classList.add('Player-active')
+    }
+     
+}
+}
+
+function restartGame()  {
+    restartBtn.style.visibility = 'hidden'
+    inputCells.fill('')
+    cells.forEach(cell => {
+        cell.textContent = ''
+        cell.style.background = ''
+        cell.style.color = ''
+    })
+    Player = 'X'
+    isPauseGame = false;
+    isGameStart = false;
+    titleHeader.textContent = 'Choose'
+
+// In PVP mode, you don’t need to choose X or O
+if(gameMode === "PVP") {
+    xPlayerDisplay.style.opacity = 0.4;
+    oPlayerDisplay.style.opacity = 0.4;
+} else {
+   xPlayerDisplay.style.opacity = 1;
+   oPlayerDisplay.style.opacity = 1;
+}
+
+}
+
+// event added with reatart
+restartBtn.addEventListener('click', restartGame)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

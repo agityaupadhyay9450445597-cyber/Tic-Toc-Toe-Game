@@ -1,0 +1,174 @@
+ /* for background */
+body {
+    background: url("./tic toc toe image.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+*{
+    margin : 0;
+    box-sizing : border-box;
+    font-family : 'Poppins', sans-serif;
+    user-select : none;
+    color : white;
+}
+
+main{
+   /* background : black; for adding background we need to comment out this line*/
+    height : 100vh;
+    display : flex;
+    flex-direction : column;
+    align-items : center;
+    justify-content : center;
+}
+
+h3{
+    color : yellow;
+}
+
+#header{
+    border : solid;
+    display : flex;
+    width : 235px;
+    justify-content : space-between;
+    align-items : center;
+    margin-bottom : 30px;
+}
+
+#header .Player{
+    background : #17122A;
+    width : 60px;
+    height : 60px;
+    display : flex;
+    align-items : center;
+    justify-content : center;
+    font-size : 30px;
+    font-weight : bold;
+    cursor : pointer;
+    border-radius : 12px;
+    border : solid 4px #17122A;
+    opacity : 0.5;
+    transition : 0.3s;
+}
+
+#header .Player:hover{
+    border : solid 4px yellow;
+    color : red;
+}
+    
+#header .Player-ative{
+    opacity : 1;
+    border : solid 4px #2A2343;
+}
+
+#header .xPlayerDisplay{
+    color : greenyellow;
+}
+
+#header .oPlayerDisplay{
+    color : #A737FF;
+}
+
+#board{
+    display : grid;
+    grid-template-columns : repeat(3 , 70px);
+    grid-template-rows : repeat(3 , 70px);
+    gap : 12px;
+}
+
+#board .cell{
+    background : #17122A;
+    border-radius : 12px;
+    display : flex;
+    align-items : center;
+    justify-content : center;
+    font-size : 36px;
+    font-weight : bold;
+    cursor : pointer;
+    transition : 0.3s background;
+}
+
+#board .cell:hover{
+    background : #2A2343;
+}
+
+#restartBtn{
+    margin-top : 30px;
+    width : 235px;
+    background : #17122A;
+    padding-top : 8px;
+    padding-bottom : 8px;
+    border : none;
+    border-radius : 12px;
+    font-weight : 600;
+    font-size : 16px;
+    cursor : pointer;
+    transition : 0.3s background;
+    visibility : hidden;
+ 
+}
+
+#restartBtn:hover{
+    background : #2A2343;
+}
+
+/* Container for the buttons  */
+.mode-container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+/* Base style for mode buttons */
+.mode-btn {
+    background: #17151F;
+    color: white;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: 2px solid #2A2343;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 0 0px transparent;
+}
+
+/* Hover animation */
+.mode-btn:hover {
+    background: #2A2343;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(120, 70, 255, 0.4);
+}
+
+/* When button is selected */
+.mode-btn.active {
+    background: linear-gradient(135deg, #6A5ACD, #A737FF);
+    border-color: #A737FF;
+    box-shadow: 0 0 15px rgba(162, 55, 255, 0.6);
+    transform: scale(1.05);
+}
+
+/* Click effect */
+.mode-btn:active {
+    transform: scale(0.97);
+}
+ 
+.credit-card {
+    margin-top: 30px;
+    padding: 12px 20px;
+    background: #1d1d1d;
+    color: white;
+    border-radius: 10px;
+    border: 2px solid #2a2343;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 18px;
+    box-shadow: 0 0 10px #2a2343;
+}
+
+

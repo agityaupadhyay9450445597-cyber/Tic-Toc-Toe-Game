@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <main>
+
+       <div class="mode-container">
+    <button id="pvpBtn" class="mode-btn">2 Player</button>
+    <button id="pvcBtn" class="mode-btn">Vs Computer</button>
+</div>
+
+
+
+       <header id = "header">
+            <div class = "Player Player-active"
+            id = "xPlayerDisplay"
+            onclick = "choosePlayer('X')">
+            X
+           </div>
+           <h3 id ="titleHeader">Choose</h3>
+           <div class="Player"
+           id="oPlayerDisplay"
+           onclick = "choosePlayer('O')">
+           O
+           </div>
+       </header>  
+          
+       <div id="board">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+       </div>
+
+       <button id="restartBtn">
+        Restart
+       </button>
+
+<div class="credit-card">
+    Made by <b>Aditya Upadhyay NITRR</b>
+</div>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
