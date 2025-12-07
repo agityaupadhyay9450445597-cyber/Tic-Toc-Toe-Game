@@ -1,5 +1,4 @@
 
-
 // options : PVC [player v/s computer] or PVP [player v/s player]
 let gameMode = null;
  // adding event listeners to game type 
@@ -37,6 +36,15 @@ const titleHeader = document.querySelector('#titleHeader')
 const xPlayerDisplay = document.querySelector('#xPlayerDispaly')
 const oPlayerDisplay = document.querySelector('#oPlayerDispaly')
 const restartBtn = document.querySelector('#restartBtn')
+
+// New Score Variables and DOM elements
+let xScore = 0;
+let oScore = 0;
+let drawScore = 0;
+
+const xScoreValue = document.querySelector('#xScoreValue');
+const oScoreValue = document.querySelector('#oScoreValue');
+const drawScoreValue = document.querySelector('#drawScoreValue');
 
 // Initialise variables for the game
 
@@ -197,6 +205,15 @@ function declareWinner(winningIndices) {
     titleHeader.textContent = `${Player} Win!!`
     isPauseGame = true
 
+// Update score
+    if (Player === 'X') {
+        xScore++;
+        xScoreValue.textContent = xScore;
+    } else {
+        oScore++;
+        oScoreValue.textContent = oScore;
+    }
+
     // Highlight winning cells
     winningIndices.forEach((index) => 
     cells[index].style.background = '#2A2343'
@@ -209,6 +226,11 @@ restartBtn.style.visibility = 'visible'
 function declareDraw(){
     titleHeader.textContent ='Draw!!'
     isPauseGame = true
+    
+// Update score
+    drawScore++;
+    drawScoreValue.textContent = drawScore;
+
     restartBtn.style.visibility = 'visible'
 }
 

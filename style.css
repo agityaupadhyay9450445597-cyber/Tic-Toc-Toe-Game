@@ -21,7 +21,7 @@ main{
     display : flex;
     flex-direction : column;
     align-items : center;
-    justify-content : center;
+    margin-top : 50px;
 }
 
 h3{
@@ -171,4 +171,50 @@ h3{
     box-shadow: 0 0 10px #2a2343;
 }
 
+/* score board style*/
+/* --- Score Board Styles --- */
+#score-board {
+    display: flex;
+    justify-content: space-between;
+    width: 280px; /* Slightly wider than the board (235px) */
+    margin-bottom: 25px;
+    padding: 10px 15px;
+    background: #17122A;
+    border-radius: 12px;
+    border: 1px solid #2A2343;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.score-item {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.score-item span {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 3px;
+}
+
+#x-score span {
+    color: #1892EA; /* Matching X color */
+}
+
+#o-score span {
+    color: #A737FF; /* Matching O color */
+}
+
+#draw-score {
+    color: yellow; /* Highlighting draws */
+    border-left: 1px solid #2A2343;
+    border-right: 1px solid #2A2343;
+    padding: 0 15px;
+}
+
+#draw-score span {
+    color: yellow;
+}
 
