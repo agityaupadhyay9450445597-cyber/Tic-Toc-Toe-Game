@@ -33,8 +33,8 @@ pvcBtn.addEventListener("click", () => {
 
 const cells = document.querySelectorAll('.cell')
 const titleHeader = document.querySelector('#titleHeader')
-const xPlayerDisplay = document.querySelector('#xPlayerDispaly')
-const oPlayerDisplay = document.querySelector('#oPlayerDispaly')
+const xPlayerDisplay = document.querySelector('#xPlayerDisplay')
+const oPlayerDisplay = document.querySelector('#oPlayerDisplay')
 const restartBtn = document.querySelector('#restartBtn')
 
 // New Score Variables and DOM elements
@@ -93,9 +93,9 @@ if(!checkWinner()){
     // if game is between computer and palyer
      if (gameMode === "PVC") {  
         // we have to remove below code because it make computer as a weak player
-        randomPick(); // Only computer plays
+       // randomPick(); // Only computer plays
        // computer hard level player
-       /*aiMove();*/
+       aiMove();
     }
 
 }
@@ -113,7 +113,7 @@ function changePlayer() {
 }
 
 // for low level computer player
-
+/*
 function randomPick() {
     // pause the game to allow computer to pick
     isPauseGame = true
@@ -140,8 +140,78 @@ function randomPick() {
         Player = (Player == 'X') ? 'O' : 'X'
     },1000) //  Delay of 1 second
 }
+*/
+// for stronger AI --- Minimax function is deployed
+// Define scores for the Minimax algorithm
+const scores = {
+    // These values are relative to the AI (the maximizing player)
+    win: 10,
+    lose: -10,
+    draw: 0
+};
 
-/*
+// Function to check the winner state for a *hypothetical* board array
+function checkBoardState(board) {
+    // Check win conditions
+    for (const [a, b, c] of winConditions) {
+        if (board[a] != '' && board[a] == board[b] && board[a] == board[c]) {
+            return board[a]; // Returns 'X' or 'O' (the winner)
+        }
+    }
+
+    // Check for a draw
+    if (board.every(cell => cell != '')) {
+        return 'draw';
+    }
+
+    return null; // Game is still going
+}
+
+// The Minimax Algorithm
+function minimax(board, depth, isMaximizing) {
+    let result = checkBoardState(board);
+    
+    // Base Case: If the game has ended
+    if (result !== null) {
+        if (result === 'draw') return scores.draw;
+        
+        // Score is calculated relative to the AI (the global 'Player' when aiMove starts)
+        return (result === Player ? scores.win : scores.lose) - depth; 
+    }
+
+    // If it is the AI's turn (Maximizing)
+    if (isMaximizing) {
+        let bestScore = -Infinity;
+        for (let i = 0; i < board.length; i++) {
+            if (board[i] === "") {
+                board[i] = Player; 
+                let score = minimax(board, depth + 1, false); 
+                board[i] = ""; 
+                bestScore = Math.max(score, bestScore);
+            }
+        }
+        return bestScore;
+    } 
+    // If it is the Human's turn (Minimizing)
+    else {
+        let bestScore = Infinity;
+        let opponent = (Player === 'X') ? 'O' : 'X';
+        for (let i = 0; i < board.length; i++) {
+            if (board[i] === "") {
+                board[i] = opponent; 
+                let score = minimax(board, depth + 1, true); 
+                board[i] = ""; 
+                bestScore = Math.min(score, bestScore);
+            }
+            // Optional: You can add Alpha-Beta Pruning here for speed optimization
+        }
+        return bestScore;
+    }
+}
+// End of new Minimax code
+
+
+
 // for tough game with computer
 function aiMove() {
     // this is because ki player computer ke sochte waqt fill na kar ske
@@ -168,8 +238,11 @@ function aiMove() {
             }
         }
 
+       // Apply the best move
+        if (bestMove !== -1) {
+             updateCell(cells[bestMove], bestMove);
+        }
 
-        updateCell(cells[bestMove], bestMove);
     // check wheather the game is end or next step
         if (!checkWinner()) {
             changePlayer();
@@ -178,7 +251,7 @@ function aiMove() {
         }
     }, 1000);// delay for computer
 }
-    */
+    
 
 function checkWinner(){
     for (const [a, b, c] of winConditions) {
@@ -226,7 +299,7 @@ restartBtn.style.visibility = 'visible'
 function declareDraw(){
     titleHeader.textContent ='Draw!!'
     isPauseGame = true
-    
+
 // Update score
     drawScore++;
     drawScoreValue.textContent = drawScore;
